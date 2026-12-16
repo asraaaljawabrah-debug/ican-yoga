@@ -14,9 +14,7 @@ body {
 }
 
 
-/* =================================
-   SPLASH SCREEN
-================================= */
+/* SPLASH SCREEN */
 
 .splash-page {
     margin: 0;
@@ -30,8 +28,8 @@ body {
 
 .splash-container {
     width: 100%;
-    min-height: 100vh;
-    min-height: 100dvh;
+    height: 100vh;
+    height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -40,9 +38,9 @@ body {
 
 .splash-image {
     display: block;
-    width: 100%;
+    width: auto;
     height: auto;
-    max-width: 100%;
+    max-width: 100vw;
     max-height: 100vh;
     max-height: 100dvh;
     object-fit: contain;
@@ -52,19 +50,11 @@ body {
 /* MOBILE */
 
 @media (max-width: 600px) {
-    .splash-container {
-        width: 100%;
-        height: 100vh;
-        height: 100dvh;
-        min-height: 0;
-    }
-
     .splash-image {
-        width: 100%;
+        width: auto;
         height: auto;
         max-width: 100%;
         max-height: 100%;
-        object-fit: contain;
     }
 }
 
