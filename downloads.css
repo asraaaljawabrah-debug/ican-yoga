@@ -1,0 +1,95 @@
+/* =====================================
+   DOWNLOADS PAGE
+===================================== */
+
+.downloads-page {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 25px;
+    min-height: 55vh;
+}
+
+.downloads-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.downloads-heading h2 {
+    color: #354B3C;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.downloads-heading p {
+    color: #66776A;
+    line-height: 1.6;
+}
+
+.downloads-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.download-card {
+    background: white;
+    padding: 20px;
+    border-radius: 18px;
+    border: 1px solid #E1E8DF;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.download-info {
+    flex: 1;
+}
+
+.download-info h3 {
+    color: #354B3C;
+    margin: 0 0 10px;
+}
+
+.download-info p {
+    color: #66776A;
+    margin: 5px 0;
+}
+
+.download-play-button,
+.remove-download-button {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.download-play-button {
+    background: #55765D;
+    color: white;
+}
+
+.remove-download-button {
+    background: #F1E8E5;
+    color: #8A5146;
+}
+
+.empty-downloads {
+    text-align: center;
+    color: #66776A;
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+
+    .download-card {
+        flex-wrap: wrap;
+    }
+
+    .download-info {
+        flex-basis: 100%;
+    }
+
+}

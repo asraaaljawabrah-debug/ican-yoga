@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I CAN Yoga - Övningar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🌿 I CAN Yoga</h1>
+
+        <nav>
+            <a href="index.html" data-i18n="navHome">Hem</a>
+            <a href="exercises.html" data-i18n="navExercises">Övningar</a>
+            <a href="downloads.html" data-i18n="navDownloads">Nedladdningar</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="exercise-section">
+
+            <div class="exercise-heading">
+
+                <h2 class="exercise-title">
+
+                    <svg class="lotus-icon"
+                         viewBox="0 0 100 70"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <g fill="none"
+                           stroke="#55765D"
+                           stroke-width="3"
+                           stroke-linecap="round">
+
+                            <path d="M50 55 Q20 35 20 15 Q45 20 50 55"/>
+                            <path d="M50 55 Q80 35 80 15 Q55 20 50 55"/>
+                            <path d="M50 55 Q35 25 50 5 Q65 25 50 55"/>
+                            <path d="M50 55 Q15 45 5 35 Q30 30 50 55"/>
+                            <path d="M50 55 Q85 45 95 35 Q70 30 50 55"/>
+
+                        </g>
+                    </svg>
+
+                    <span data-i18n="exerciseTitle">
+                        Våra övningar
+                    </span>
+
+                </h2>
+
+                <p class="section-description"
+                   data-i18n="exerciseDescription">
+                    Välj en övning som passar dina behov och ta en stund för att koppla av och må bra.
+                </p>
+
+            </div>
+
+            <h3 class="category-title" data-i18n="shortTitle">
+                🧍 Korta övningar
+            </h3>
+
+            <div id="short-exercises" class="exercise-list"></div>
+
+            <h3 class="category-title" data-i18n="longTitle">
+                🧘 Längre pass
+            </h3>
+
+            <div id="long-exercises" class="exercise-list"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p data-i18n="footerText">
+            🌿 I CAN Yoga – Ta hand om dig själv.
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

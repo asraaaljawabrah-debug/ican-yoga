@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>I CAN Yoga - Välj språk</title>
+
+    <link rel="stylesheet" href="welcome.css">
+</head>
+
+<body class="onboarding-page">
+
+    <main class="language-container">
+
+        <!-- Logo -->
+        <div class="language-logo">
+
+            <svg viewBox="0 0 100 80">
+                <g fill="none" stroke="#55765D" stroke-width="3">
+                    <path d="M50 65 Q15 45 20 20 Q45 25 50 65"/>
+                    <path d="M50 65 Q85 45 80 20 Q55 25 50 65"/>
+                    <path d="M50 65 Q30 30 50 5 Q70 30 50 65"/>
+                    <path d="M50 65 Q15 55 5 40 Q30 35 50 65"/>
+                    <path d="M50 65 Q85 55 95 40 Q70 35 50 65"/>
+                </g>
+            </svg>
+
+            <h1>I CAN Yoga</h1>
+
+        </div>
+
+
+        <!-- Heading -->
+        <section class="language-content">
+
+            <h2 id="language-heading">Välj språk</h2>
+
+            <p id="language-description">
+                Välj vilket språk du vill använda.
+            </p>
+
+        </section>
+
+
+        <!-- Language Options -->
+        <div class="language-options">
+
+            <!-- Swedish -->
+            <label class="language-option selected">
+
+                <input
+                    type="radio"
+                    name="language"
+                    value="sv"
+                    checked
+                >
+
+                <img
+                    src="https://flagcdn.com/w80/se.png"
+                    alt="Sveriges flagga"
+                    class="language-flag"
+                >
+
+                <span class="language-name">
+                    Svenska
+                </span>
+
+                <span class="radio-circle"></span>
+
+            </label>
+
+
+            <!-- English -->
+            <label class="language-option">
+
+                <input
+                    type="radio"
+                    name="language"
+                    value="en"
+                >
+
+                <img
+                    src="https://flagcdn.com/w80/gb.png"
+                    alt="United Kingdom flag"
+                    class="language-flag"
+                >
+
+                <span class="language-name">
+                    English
+                </span>
+
+                <span class="radio-circle"></span>
+
+            </label>
+
+        </div>
+
+
+        <!-- Continue Button -->
+        <button id="continue-button" class="language-button">
+            Fortsätt →
+        </button>
+
+
+        <!-- Footer -->
+        <p class="language-footer">
+            En stund för dig. 🌿
+        </p>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        // Language options
+        const options = document.querySelectorAll(
+            ".language-option"
+        );
+
+        const continueButton = document.getElementById(
+            "continue-button"
+        );
+
+        const heading = document.getElementById(
+            "language-heading"
+        );
+
+        const description = document.getElementById(
+            "language-description"
+        );
+
+        const footer = document.querySelector(
+            ".language-footer"
+        );
+
+
+        // Translations
+        const pageTranslations = {
+
+            sv: {
+                title: "Välj språk",
+                description: "Välj vilket språk du vill använda.",
+                button: "Fortsätt →",
+                footer: "En stund för dig. 🌿"
+            },
+
+            en: {
+                title: "Choose Language",
+                description: "Select your preferred language.",
+                button: "Continue →",
+                footer: "A moment for you. 🌿"
+            }
+
+        };
+
+
+        // Update language screen
+        function updateLanguageScreen(lang) {
+
+            const text = pageTranslations[lang];
+
+            document.documentElement.lang = lang;
+
+            heading.textContent = text.title;
+
+            description.textContent = text.description;
+
+            continueButton.textContent = text.button;
+
+            footer.textContent = text.footer;
+
+            localStorage.setItem(
+                "selectedLanguage",
+                lang
+            );
+
+        }
+
+
+        // Load saved language
+        const savedLanguage =
+            localStorage.getItem("selectedLanguage") || "sv";
+
+
+        options.forEach(function(option) {
+
+            const input = option.querySelector("input");
+
+            input.checked = input.value === savedLanguage;
+
+            option.classList.toggle(
+                "selected",
+                input.value === savedLanguage
+            );
+
+        });
+
+
+        // Show saved language
+        updateLanguageScreen(savedLanguage);
+
+
+        // Select language
+        options.forEach(function(option) {
+
+            option.addEventListener("click", function() {
+
+                const input = option.querySelector("input");
+
+                options.forEach(function(item) {
+
+                    item.classList.remove("selected");
+
+                });
+
+                option.classList.add("selected");
+
+                input.checked = true;
+
+                updateLanguageScreen(input.value);
+
+            });
+
+        });
+
+
+        // Continue
+        continueButton.addEventListener("click", function() {
+
+            const selectedLanguage = document.querySelector(
+                'input[name="language"]:checked'
+            ).value;
+
+            localStorage.setItem(
+                "selectedLanguage",
+                selectedLanguage
+            );
+
+            window.location.href = "index.html";
+
+        });
+
+    </script>
+
+</body>
+</html>

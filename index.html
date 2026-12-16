@@ -5,123 +5,61 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>I CAN Yoga</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 
 <body>
 
-    <!-- Header -->
     <header>
         <h1>🌿 I CAN Yoga</h1>
 
         <nav>
-            <a href="#home">Hem</a>
-            <a href="#exercises">Övningar</a>
-            <a href="#downloads">Nedladdningar</a>
+            <a href="index.html" data-i18n="navHome">Hem</a>
+            <a href="exercises.html" data-i18n="navExercises">Övningar</a>
+            <a href="downloads.html" data-i18n="navDownloads">Nedladdningar</a>
         </nav>
     </header>
 
     <main>
 
-        <!-- Home Section -->
         <section id="home" class="welcome">
 
             <img src="images/yoga-home.jpg.jpeg"
-                 alt="Person som utövar yoga"
+                 alt="Yoga"
                  class="yoga-image">
 
-            <h2>🧘 Hitta ditt lugn</h2>
+            <h2 data-i18n="homeTitle">
+                🧘 Hitta ditt lugn
+            </h2>
 
             <div class="welcome-text">
-                <p>Ta en stund för dig själv.</p>
-                <p>Utforska mjuka yoga- och avslappningsövningar.</p>
+                <p data-i18n="homeText1">
+                    Ta en stund för dig själv.
+                </p>
+
+                <p data-i18n="homeText2">
+                    Utforska mjuka yoga- och avslappningsövningar.
+                </p>
             </div>
 
-            <a href="#exercises" class="button">
+            <a href="exercises.html"
+               class="button"
+               data-i18n="exploreButton">
                 Utforska övningarna
             </a>
 
         </section>
 
-
-        <!-- Exercises Section -->
-        <section id="exercises" class="exercise-section">
-
-            <div class="exercise-heading">
-
-                <h2 class="exercise-title">
-
-                    <!-- Lotus Flower Icon -->
-                    <svg class="lotus-icon"
-                         viewBox="0 0 100 70"
-                         xmlns="http://www.w3.org/2000/svg">
-
-                        <g fill="none"
-                           stroke="#55765D"
-                           stroke-width="3"
-                           stroke-linecap="round">
-
-                            <path d="M50 55 Q20 35 20 15 Q45 20 50 55"/>
-                            <path d="M50 55 Q80 35 80 15 Q55 20 50 55"/>
-                            <path d="M50 55 Q35 25 50 5 Q65 25 50 55"/>
-                            <path d="M50 55 Q15 45 5 35 Q30 30 50 55"/>
-                            <path d="M50 55 Q85 45 95 35 Q70 30 50 55"/>
-
-                        </g>
-                    </svg>
-
-                    Våra övningar
-
-                </h2>
-
-                <p class="section-description">
-                    Välj en övning som passar dina behov och ta en stund för att koppla av och må bra.
-                </p>
-
-            </div>
-
-
-            <!-- Short Exercises -->
-            <h3 class="category-title">
-                🧍 Korta övningar
-            </h3>
-
-            <div id="short-exercises" class="exercise-list">
-                <!-- Korta övningar läggs till med JavaScript -->
-            </div>
-
-
-            <!-- Longer Sessions -->
-            <h3 class="category-title">
-                🧘 Längre pass
-            </h3>
-
-            <div id="long-exercises" class="exercise-list">
-                <!-- Längre pass läggs till med JavaScript -->
-            </div>
-
-        </section>
-
-
-        <!-- Downloads Section -->
-        <section id="downloads">
-
-            <h2>↓ Mina nedladdningar</h2>
-
-            <p>Dina sparade övningar visas här.</p>
-
-        </section>
+       
 
     </main>
 
-
-    <!-- Footer -->
     <footer>
-        <p>🌿 I CAN Yoga – Ta hand om dig själv.</p>
+        <p data-i18n="footerText">
+            🌿 I CAN Yoga – Ta hand om dig själv.
+        </p>
     </footer>
 
-
-    <!-- JavaScript -->
     <script src="script.js"></script>
 
 </body>
