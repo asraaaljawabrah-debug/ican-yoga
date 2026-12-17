@@ -4,11 +4,11 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Wait 3 seconds, then open onboarding
+    // Wait 4 seconds, then open Language Selection
     setTimeout(function () {
 
-        window.location.href = "onboarding.html";
+        window.location.href = "language.html";
 
-    }, 3000);
+    }, 4000);
 
 });
