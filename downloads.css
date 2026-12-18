@@ -1,29 +1,55 @@
 /* =====================================
-   DOWNLOADS PAGE
+   I CAN YOGA - MY DOWNLOADS
+   Professional Design
 ===================================== */
 
 .downloads-page {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 0 25px;
-    min-height: 55vh;
+    width: 100%;
+    max-width: 1000px;
+    min-height: 60vh;
+    margin: 55px auto;
+    padding: 0 30px;
+    box-sizing: border-box;
 }
+
+/* =====================================
+   PAGE HEADING
+===================================== */
 
 .downloads-heading {
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 45px;
 }
 
 .downloads-heading h2 {
     color: #354B3C;
-    font-size: 30px;
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.7px;
     margin-bottom: 12px;
 }
 
 .downloads-heading p {
-    color: #66776A;
-    line-height: 1.6;
+    color: #7C897B;
+    font-size: 16px;
+    line-height: 1.7;
 }
+
+/* Decorative heading line */
+
+.downloads-heading::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 3px;
+    background: #A5B99D;
+    border-radius: 10px;
+    margin: 22px auto 0;
+}
+
+/* =====================================
+   DOWNLOADS LIST
+===================================== */
 
 .downloads-list {
     display: flex;
@@ -31,65 +57,236 @@
     gap: 18px;
 }
 
+/* =====================================
+   DOWNLOAD CARD
+===================================== */
+
 .download-card {
-    background: white;
-    padding: 20px;
-    border-radius: 18px;
-    border: 1px solid #E1E8DF;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    position: relative;
+    background: linear-gradient(
+        135deg,
+        #FFFFFF,
+        #F8FAF6
+    );
+
+    padding: 24px 26px;
+    border-radius: 20px;
+    border: 1px solid #E3EADF;
+
+    box-shadow:
+        0 5px 18px rgba(53, 75, 60, 0.045);
 
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 16px;
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
 }
+
+.download-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 25px rgba(53, 75, 60, 0.09);
+}
+
+/* =====================================
+   EXERCISE INFORMATION
+===================================== */
 
 .download-info {
     flex: 1;
+    min-width: 0;
 }
 
 .download-info h3 {
     color: #354B3C;
-    margin: 0 0 10px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 12px;
 }
 
 .download-info p {
-    color: #66776A;
+    color: #7C897B;
+    font-size: 14px;
+    line-height: 1.5;
     margin: 5px 0;
 }
 
+/* =====================================
+   BUTTONS
+===================================== */
+
 .download-play-button,
 .remove-download-button {
+    min-height: 42px;
     border: none;
-    border-radius: 10px;
-    padding: 10px 15px;
+    border-radius: 12px;
+    padding: 10px 17px;
+
     cursor: pointer;
+    font-family: inherit;
     font-size: 14px;
+    font-weight: 600;
+
+    transition: all 0.2s ease;
 }
+
+/* Play */
 
 .download-play-button {
     background: #55765D;
     color: white;
+    box-shadow: 0 4px 10px rgba(85, 118, 93, 0.15);
 }
+
+.download-play-button:hover {
+    background: #405E48;
+    transform: scale(1.04);
+}
+
+/* Remove */
 
 .remove-download-button {
-    background: #F1E8E5;
-    color: #8A5146;
+    background: #F6EEEB;
+    color: #966256;
+    border: 1px solid #EBDDD8;
 }
 
-.empty-downloads {
-    text-align: center;
-    color: #66776A;
-    margin-top: 40px;
+.remove-download-button:hover {
+    background: #EEDDD7;
+    color: #77463D;
 }
+
+/* Keyboard accessibility */
+
+.download-play-button:focus-visible,
+.remove-download-button:focus-visible {
+    outline: 3px solid #A5B99D;
+    outline-offset: 3px;
+}
+
+/* =====================================
+   EMPTY DOWNLOADS
+===================================== */
+
+.empty-downloads {
+    max-width: 550px;
+    margin: 45px auto;
+    padding: 35px 25px;
+
+    text-align: center;
+    color: #718174;
+    font-size: 16px;
+    line-height: 1.7;
+
+    background: rgba(255,255,255,0.75);
+    border: 1px dashed #C9D6C5;
+    border-radius: 20px;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 768px) {
+
+    .downloads-page {
+        margin: 40px auto;
+        padding: 0 22px;
+    }
+
+    .download-card {
+        padding: 21px;
+    }
+
+}
+
+/* =====================================
+   MOBILE
+===================================== */
 
 @media (max-width: 600px) {
 
+    .downloads-page {
+        margin: 30px auto;
+        padding: 0 17px;
+        min-height: 55vh;
+    }
+
+    .downloads-heading {
+        margin-bottom: 30px;
+    }
+
+    .downloads-heading h2 {
+        font-size: 27px;
+    }
+
+    .downloads-heading p {
+        font-size: 14px;
+    }
+
+    .downloads-list {
+        gap: 14px;
+    }
+
     .download-card {
+        padding: 19px;
+        border-radius: 17px;
         flex-wrap: wrap;
+        gap: 12px;
     }
 
     .download-info {
         flex-basis: 100%;
+    }
+
+    .download-info h3 {
+        font-size: 17px;
+    }
+
+    .download-info p {
+        font-size: 13px;
+    }
+
+    .download-play-button,
+    .remove-download-button {
+        flex: 1;
+        min-height: 44px;
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .empty-downloads {
+        margin-top: 30px;
+        padding: 25px 18px;
+        font-size: 14px;
+    }
+
+}
+
+/* =====================================
+   VERY SMALL SCREENS
+===================================== */
+
+@media (max-width: 360px) {
+
+    .downloads-page {
+        padding: 0 13px;
+    }
+
+    .downloads-heading h2 {
+        font-size: 24px;
+    }
+
+    .download-card {
+        padding: 16px;
+    }
+
+    .download-info h3 {
+        font-size: 15px;
     }
 
 }
