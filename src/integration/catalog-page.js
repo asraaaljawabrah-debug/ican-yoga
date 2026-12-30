@@ -1,89 +1,178 @@
 import { Capacitor } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { library, nativePlatform } from '../services/native-storage.js';
-import { exerciseDuration } from '../models/exercise.js';
+import { formatDuration } from '../models/exercise.js';
 import { loadCatalog } from './catalog.js';
 import { playerHref, listRoute, listHash } from './selection.js';
-import { icon, mountIcons, exerciseIcon } from './icons.js';
+import { icon, mountIcons, artwork } from './icons.js';
+import { categoriesFor, categoryKey, categoryName, durationRange, filterExercises, illustration, isTest } from './categories.js';
 
 const $ = id => document.getElementById(id);
-let busy = false;
-let length = listRoute(location.hash).length;
-let hasTest = false;
-let totals = null;
-let catalogTask = null;
+const views = { home: 'Hem', exercises: 'Övningar', downloads: 'Nedladdat' };
+let route = listRoute(location.hash);
+let catalog = null;
+let loading = false;
 let downloadsLoaded = false;
-let lastView = '';
+let busy = false;
 
-function applyFilter() {
-  $('short-group').hidden = length === 'long' || totals?.short === 0;
-  $('long-group').hidden = length === 'short' || totals?.long === 0;
-  $('test-group').hidden = !hasTest || length !== 'all';
+function label(text, className) {
+  const item = document.createElement('span');
+  if (className) item.className = className;
+  item.textContent = text;
+  return item;
+}
+
+function categoryLink(name, key, art) {
+  const link = document.createElement('a');
+  link.className = 'category';
+  link.href = listHash('exercises', 'all', key);
+  link.append(artwork(art), label(name));
+  return link;
+}
+
+function fillHome() {
+  const main = catalog.filter(row => !isTest(row));
+  const links = categoriesFor(main).map(({ name, key, art }) => categoryLink(name, key, art));
+  links.push(categoryLink('Alla pass', '', 'all'));
+  $('home-categories').replaceChildren(...links);
+  $('short-time').textContent = durationRange(main, 'short') || 'Kortare stund';
+  $('long-time').textContent = durationRange(main, 'long') || 'Mer tid';
+}
+
+function renderFilters() {
+  const selected = categoriesFor(catalog || []).find(cat => cat.key === categoryKey(route.category));
+  $('category-label').textContent = selected?.name || route.category || 'Alla kategorier';
+  $('filter-symbol').replaceChildren(selected ? artwork(selected.art) : icon('filter'));
+  $('category-toggle').disabled = !catalog?.length;
   document.querySelectorAll('[data-length]').forEach(button => {
-    button.setAttribute('aria-pressed', String(button.dataset.length === length));
+    button.setAttribute('aria-pressed', String(button.dataset.length === route.length));
   });
-  document.querySelector('[data-view="exercises"]').href = listHash('exercises', length);
-  if (totals) $('catalog-status').textContent = totals[length] ? ''
-    : length === 'all' ? 'Det finns inga publicerade övningar med film ännu.'
-    : 'Det finns inga publicerade filmer i den här kategorin ännu.';
+}
+
+function setFilters(length, category) {
+  const hash = listHash('exercises', length, category);
+  history.replaceState(null, '', hash);
+  route = listRoute(hash);
+  renderExercises();
+  window.scrollTo(0, 0);
+}
+
+function showCategories() {
+  const options = [{ name: 'Alla kategorier', key: '', art: 'all', count: catalog.length }, ...categoriesFor(catalog)];
+  $('category-options').replaceChildren(...options.map(({ name, key, art, count }) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(key === categoryKey(route.category)));
+    button.append(artwork(art), label(name), label(count, 'option-count'));
+    if (key === categoryKey(route.category)) button.append(icon('check'));
+    button.addEventListener('click', () => {
+      closeSheet();
+      // En ny kategori ska alltid leda till minst ett pass.
+      const keep = !key || filterExercises(catalog, { length: route.length, category: key }).length;
+      setFilters(keep ? route.length : 'all', key);
+    });
+    return button;
+  }));
+  openSheet($('category-sheet'));
+}
+
+function card(exercise, downloaded = false, status = '') {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'exercise-card';
+  const picture = label('', 'exercise-icon');
+  const category = categoryName(exercise);
+  picture.append(artwork(illustration(category)));
+  const info = label('', 'exercise-info');
+  const title = exercise.id === 'b2-flower' ? 'Testfilm' : exercise.title_sv;
+  info.append(label(title, 'exercise-name'));
+  const time = exercise.film_seconds || exercise.duration_seconds;
+  const duration = time ? formatDuration(time) : exercise.duration_label;
+  const meta = label('', 'exercise-duration');
+  if (duration) meta.append(icon('clock'), label(duration), label('·', 'separator'));
+  meta.append(label(category));
+  info.append(meta);
+  if (downloaded) {
+    const ready = status === 'ready';
+    const state = label(ready ? 'Sparad på telefonen' : 'Ofullständig – ladda ned igen', ready ? 'exercise-state' : 'exercise-state warning');
+    if (ready) state.prepend(icon('check'));
+    info.append(state);
+  }
+  const play = label('', 'exercise-arrow');
+  play.append(icon('start'));
+  button.append(picture, info, play);
+  button.addEventListener('click', () => {
+    if (busy) return;
+    const from = downloaded ? '#downloads' : listHash('exercises', route.length, route.category);
+    location.href = playerHref(exercise, downloaded, from);
+  });
+  return button;
+}
+
+function renderExercises() {
+  renderFilters();
+  if (!catalog) return;
+  const filtered = filterExercises(catalog, route);
+  const groups = { short: [], long: [], test: [] };
+  for (const row of filtered) {
+    groups[isTest(row) ? 'test' : row.session_type].push(card(row));
+  }
+  for (const [type, cards] of Object.entries(groups)) {
+    $(type + '-group').hidden = cards.length === 0;
+    $((type === 'test' ? 'technical' : type) + '-exercises').replaceChildren(...cards);
+  }
+  $('catalog-notice').hidden = filtered.length !== 0;
+  $('clear-filters').hidden = !catalog.length || filtered.length > 0;
+  $('catalog-status').textContent = filtered.length ? '' : catalog.length
+    ? 'Inga pass matchar den här längden och kategorin.' : 'Det finns inga publicerade övningar ännu.';
 }
 
 function showView(focus = false) {
-  const route = listRoute(location.hash);
-  if (route.view === 'exercises') length = route.length;
-  $('exercises').hidden = route.view !== 'exercises';
-  $('downloads').hidden = route.view !== 'downloads';
-  $('view-title').textContent = route.view === 'downloads' ? 'Nedladdat' : 'Övningar';
-  document.title = `I CAN Yoga – ${$('view-title').textContent}`;
+  route = listRoute(location.hash);
+  for (const view of Object.keys(views)) $(view).hidden = route.view !== view;
+  document.title = 'I CAN Yoga – ' + views[route.view];
   document.querySelectorAll('.bottom-nav a').forEach(link => {
     if (link.dataset.view === route.view) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
-  applyFilter();
-  if (lastView !== route.view) {
+  if (focus) {
     window.scrollTo(0, 0);
-    if (focus) $('view-title').focus({ preventScroll: true });
+    $(route.view).querySelector('h1').focus({ preventScroll: true });
   }
-  lastView = route.view;
-  if (route.view === 'exercises') ensureCatalog();
-  if (route.view === 'downloads' && downloadsLoaded) {
-    renderDownloads().catch(error => { $('downloads-status').textContent = `Kunde inte läsa sparade filmer: ${error.message}`; });
+  if (route.view === 'downloads') {
+    if (downloadsLoaded) renderDownloads().catch(showDownloadError);
+    return;
   }
+  if (route.view === 'exercises') renderExercises();
+  if (!catalog && !loading) ensureCatalog();
 }
 
-function card(exercise, downloaded = false, status = '') {
-  const isTest = exercise.id === 'b2-flower';
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'exercise-card';
-  const picture = document.createElement('span');
-  picture.className = 'exercise-icon';
-  picture.append(icon(exerciseIcon(exercise)));
-  const info = document.createElement('span');
-  info.className = 'exercise-info';
-  const title = document.createElement('span');
-  title.className = 'exercise-name';
-  title.textContent = isTest ? 'Testfilm' : exercise.title_sv;
-  const duration = document.createElement('span');
-  duration.className = 'exercise-duration';
-  duration.textContent = [exerciseDuration(exercise), exercise.category_sv].filter(Boolean).join(' · ');
-  info.append(title, duration);
-  if (downloaded) {
-    const state = document.createElement('span');
-    state.className = 'exercise-state';
-    state.textContent = status === 'ready' ? 'Sparad på telefonen' : 'Ofullständig – ladda ned igen';
-    info.append(state);
+function notice(text, retry = false) {
+  for (const target of ['home', 'catalog']) {
+    $(target + '-notice').hidden = !text;
+    $(target + '-status').textContent = text;
+    $(target + '-notice').querySelector('.notice-actions').hidden = !retry;
   }
-  const play = document.createElement('span');
-  play.className = 'exercise-arrow';
-  play.append(icon('play'));
-  button.append(picture, info, play);
-  button.addEventListener('click', () => {
-    if (busy) return;
-    const from = downloaded ? '#downloads' : listHash('exercises', length);
-    location.href = playerHref(exercise, downloaded, from);
-  });
-  return button;
+  $('clear-filters').hidden = true;
+}
+
+async function ensureCatalog() {
+  if (catalog || loading || route.view === 'downloads') return;
+  if (navigator.onLine === false) {
+    notice('Du är offline. Sparade pass finns under Nedladdat.', true);
+    return;
+  }
+  loading = true;
+  notice('Hämtar övningar…');
+  try {
+    catalog = await loadCatalog();
+    fillHome();
+    notice(catalog.length ? '' : 'Det finns inga publicerade övningar ännu.');
+    if (route.view === 'exercises') renderExercises();
+  } catch (error) {
+    console.error(error);
+    notice('Det går inte att hämta övningarna just nu. Försök igen om en stund.', true);
+  } finally { loading = false; }
 }
 
 let downloadsRender = 0;
@@ -92,7 +181,9 @@ async function renderDownloads() {
   $('downloads-empty').hidden = true;
   if (!nativePlatform) {
     $('download-list').replaceChildren();
-    $('downloads-status').textContent = 'Nedladdning och sparade filmer testas i mobilappen.';
+    $('downloads-status').textContent = '';
+    $('downloads-empty').hidden = false;
+    $('empty-hint').textContent = 'Du kan spara pass i I CAN Yoga på iPhone och Android.';
     return;
   }
   const downloads = await library.listDownloads();
@@ -101,6 +192,7 @@ async function renderDownloads() {
   const container = $('download-list');
   container.replaceChildren();
   $('downloads-empty').hidden = downloads.length > 0;
+  $('downloads-intro').hidden = !downloads.length;
   if (!downloads.length) {
     $('downloads-status').textContent = '';
     return;
@@ -137,31 +229,8 @@ async function renderDownloads() {
     ? `${incomplete} ${incomplete === 1 ? 'film behöver' : 'filmer behöver'} laddas ned igen.` : '';
 }
 
-async function loadExercises() {
-  try {
-    const catalog = await loadCatalog();
-    for (const exercise of catalog) {
-      const target = exercise.is_technical ? 'technical-exercises'
-        : exercise.session_type === 'short' ? 'short-exercises' : 'long-exercises';
-      $(target).append(card(exercise));
-    }
-    hasTest = catalog.some(exercise => exercise.is_technical);
-    totals = { all: catalog.length, short: catalog.filter(x => x.session_type === 'short').length,
-      long: catalog.filter(x => x.session_type === 'long').length };
-    applyFilter();
-  } catch (error) {
-    $('catalog-status').textContent = `Kunde inte läsa listan: ${error.message}`;
-  }
-}
-
-function ensureCatalog() {
-  if (totals || catalogTask) return;
-  if (navigator.onLine === false) {
-    $('catalog-status').textContent = 'Du är offline. Sparade filmer finns under Nedladdat.';
-    return;
-  }
-  $('catalog-status').textContent = 'Läser övningslistan…';
-  catalogTask = loadExercises().finally(() => { catalogTask = null; });
+function showDownloadError(error) {
+  $('downloads-status').textContent = 'Kunde inte läsa sparade filmer: ' + error.message;
 }
 
 async function loadDownloads() {
@@ -169,29 +238,55 @@ async function loadDownloads() {
     await library.init();
     downloadsLoaded = true;
     await renderDownloads();
-  } catch (error) {
-    $('downloads-status').textContent = `Kunde inte läsa telefonens bibliotek: ${error.message}`;
-  }
+  } catch (error) { showDownloadError(error); }
 }
 
-mountIcons();
-showView();
-window.addEventListener('hashchange', () => showView(true));
-document.querySelectorAll('[data-length]').forEach(button => {
-  button.addEventListener('click', () => {
-    length = button.dataset.length;
-    history.replaceState(null, '', listHash('exercises', length));
-    applyFilter();
-    window.scrollTo(0, 0);
+let openDialog;
+let opener;
+function openSheet(dialog) {
+  opener = document.activeElement;
+  openDialog = dialog;
+  document.body.classList.add('sheet-open');
+  if (dialog.showModal) dialog.showModal();
+  else {
+    dialog.setAttribute('open', '');
+    document.querySelector('.app-shell').setAttribute('inert', '');
+  }
+  dialog.querySelector('.close-sheet').focus({ preventScroll: true });
+}
+function closeSheet() {
+  if (!openDialog) return;
+  if (openDialog.close) openDialog.close();
+  else openDialog.removeAttribute('open');
+  openDialog = null;
+  document.body.classList.remove('sheet-open');
+  document.querySelector('.app-shell').removeAttribute('inert');
+  opener?.focus({ preventScroll: true });
+}
+document.querySelectorAll('.sheet').forEach(sheet => {
+  sheet.addEventListener('cancel', event => { event.preventDefault(); closeSheet(); });
+  sheet.addEventListener('click', event => {
+    if (event.target === sheet || event.target.closest('.close-sheet, a')) closeSheet();
   });
 });
-window.addEventListener('online', () => { if (listRoute(location.hash).view === 'exercises') ensureCatalog(); });
+$('show-info').addEventListener('click', () => openSheet($('info-sheet')));
+$('category-toggle').addEventListener('click', showCategories);
+$('clear-filters').addEventListener('click', () => setFilters('all', ''));
+document.querySelectorAll('[data-length]').forEach(button => {
+  button.addEventListener('click', () => setFilters(button.dataset.length, route.category));
+});
+document.querySelectorAll('.retry').forEach(button => button.addEventListener('click', ensureCatalog));
+window.addEventListener('hashchange', () => { closeSheet(); showView(true); });
+window.addEventListener('online', ensureCatalog);
+mountIcons();
+showView();
 loadDownloads();
 
 if (nativePlatform && Capacitor.getPlatform() === 'android') {
   App.addListener('backButton', () => {
     if (busy) return;
-    if (listRoute(location.hash).view === 'downloads') location.hash = listHash('exercises', length);
+    if (openDialog) closeSheet();
+    else if (route.view !== 'home') location.hash = '#home';
     else App.minimizeApp();
   });
 }

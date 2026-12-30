@@ -41,6 +41,20 @@ function fixture(rows = [row], size = 277212) {
   return { calls, api };
 }
 
+test('a missing caption file does not prevent streaming or produce a partial offline download', async () => {
+  const api = createSupabase(config, async url => {
+    const path = new URL(url).pathname;
+    if (path.startsWith('/rest/')) return Response.json([{ ...row, subtitle_url: 'missing.sv.vtt', file_size_bytes: 123 }]);
+    if (path.endsWith('.vtt')) return new Response(null, { status: 404 });
+    return Response.json({ signedURL: path.slice('/storage/v1'.length) + '?token=video' });
+  });
+  const [exercise] = await api.list();
+  const stream = await api.media(exercise);
+  assert.match(stream.videoUrl, /\.mp4\?token=video$/);
+  assert.equal(stream.subtitleUrl, null);
+  await assert.rejects(api.media(exercise, true), /Storage.*404/);
+});
+
 test('existing schema: only published exercises with a file appear; nullable size needs no migration', async () => {
   const f = fixture([row, { ...row, id: 2, video_url: null }, { ...row, id: 3, published: false }]);
   const catalog = await f.api.list();

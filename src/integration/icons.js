@@ -1,6 +1,15 @@
 const paths = {
+  home: '<path d="M3 10.1 10.8 3.6a2 2 0 0 1 2.4 0L21 10v9a2 2 0 0 1-2 2h-4.3v-6a1 1 0 0 0-1-1h-3.4a1 1 0 0 0-1 1v6H5a2 2 0 0 1-2-2Z"/>',
+  info: '<circle cx="12" cy="12" r="9.3"/><path d="M12 11.2v5.3"/><circle cx="12" cy="7.7" r=".55" fill="currentColor"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  next: '<path d="m9 5 7 7-7 7"/>',
+  close: '<path d="M6 6l12 12M6 18 18 6"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
+  filter: '<path d="M3 7h3m4 0h11m-18 10h10m4 0h4"/><circle cx="8" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>',
+  retry: '<path d="M4 5v5h5m-5 0a8 8 0 1 1 1 7"/>',
+  start: '<path d="M6 5a1.4 1.4 0 0 1 2.1-1.2l12 7a1.4 1.4 0 0 1 0 2.4l-12 7A1.4 1.4 0 0 1 6 19Z" fill="currentColor" stroke="none"/>',
   list: '<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="3" cy="6" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="3" cy="18" r="1"/>',
-  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M3 16v2.5A2.5 2.5 0 0 0 5.5 21h13a2.5 2.5 0 0 0 2.5-2.5V16"/>',
   back: '<path d="m15 5-7 7 7 7"/>',
   play: '<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/>',
   trash: '<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>',
@@ -18,7 +27,7 @@ export function icon(name) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   for (const [key, value] of Object.entries({ viewBox: '0 0 24 24', fill: 'none',
     stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linecap': 'round',
-    'stroke-linejoin': 'round', class: 'icon', 'aria-hidden': 'true', focusable: 'false' })) {
+    'stroke-linejoin': 'round', class: 'icon icon-' + name, 'aria-hidden': 'true', focusable: 'false' })) {
     svg.setAttribute(key, value);
   }
   svg.innerHTML = paths[name] || paths.play;
@@ -31,11 +40,11 @@ export function mountIcons() {
   });
 }
 
-export function exerciseIcon(exercise) {
-  if (exercise.is_technical || exercise.id === 'b2-flower') return 'play';
-  const label = `${exercise.title_sv} ${exercise.category_sv || ''}`.toLocaleLowerCase('sv');
-  if (/andning|utandning/.test(label)) return 'wind';
-  if (/sömn|vila|vilopaus/.test(label)) return 'rest';
-  if (/avslappning|mindfulness/.test(label)) return 'cloud';
-  return 'body';
+export function artwork(name) {
+  const image = document.createElement('img');
+  image.src = './art/' + name + '.svg';
+  image.alt = '';
+  image.className = 'artwork';
+  image.draggable = false;
+  return image;
 }

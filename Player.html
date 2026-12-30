@@ -2,51 +2,63 @@
 <html lang="sv">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
   <title>I CAN Yoga – Övning</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="Player.css">
-  <link rel="stylesheet" href="/src/integration/integration.css">
 </head>
 <body>
   <div class="app-shell">
-    <header class="app-header player-header">
-      <button type="button" id="back-button" class="back-button" aria-label="Tillbaka till listan"><span data-icon="back" aria-hidden="true"></span></button>
-      <h1>Övning</h1>
-      <span class="app-name">I CAN Yoga</span>
+    <header class="page-header player-header">
+      <button type="button" class="icon-button subtle" id="back-button" aria-label="Tillbaka till listan"><span data-icon="back"></span></button>
+      <p id="category-row"><span id="player-art"></span><span id="exercise-category"></span></p>
     </header>
     <main class="player-page">
+      <h1 id="exercise-title">Övning</h1>
+      <p class="exercise-time"><span data-icon="clock"></span><span id="exercise-duration"></span></p>
       <p id="player-status" class="status-message" role="status">Läser övningen…</p>
-      <div class="video-frame">
-        <div id="video-placeholder" class="video-placeholder" role="status">Läser filmen…</div>
-        <video id="exercise-video" controls controlslist="nodownload" playsinline preload="metadata" crossorigin="anonymous" hidden>Din webbläsare stöder inte videouppspelning.</video>
-      </div>
-      <div class="subtitle-info" hidden>
-        <button type="button" id="captions-button" class="secondary-button" aria-pressed="false" hidden>Visa undertexter</button>
-        <p id="subtitle-status" class="status-message" role="status"></p>
-      </div>
-      <section class="exercise-details" aria-labelledby="exercise-title">
-        <h2 id="exercise-title">Övning</h2>
-        <div class="exercise-meta">
-          <p><span data-icon="clock" aria-hidden="true"></span><span id="exercise-duration"></span></p>
-          <p id="category-row"><span data-icon="tag" aria-hidden="true"></span><span id="exercise-category"></span></p>
+      <button type="button" class="secondary-button" id="retry-video" hidden><span data-icon="retry"></span>Försök igen</button>
+      <div id="video-placeholder" class="video-placeholder" role="status">Läser filmen…</div>
+      <media-controller id="player" lang="sv" autohide="3" autohideovercontrols hidden>
+        <video id="exercise-video" slot="media" aria-labelledby="exercise-title" controlslist="nodownload"
+               playsinline preload="metadata" crossorigin="anonymous" disablepictureinpicture></video>
+        <img slot="poster" src="/art/en-stund.jpg" alt="" draggable="false">
+        <media-loading-indicator slot="centered-chrome" noautohide></media-loading-indicator>
+        <div class="playback" slot="centered-chrome">
+          <media-seek-backward-button seekoffset="10"></media-seek-backward-button>
+          <media-play-button></media-play-button>
+          <media-seek-forward-button seekoffset="10"></media-seek-forward-button>
         </div>
-        <p id="exercise-description"></p>
-      </section>
+        <div class="video-toolbar" noautohide>
+          <media-time-range></media-time-range>
+          <media-control-bar>
+            <media-time-display showduration notoggle></media-time-display>
+            <media-mute-button></media-mute-button>
+            <media-volume-range></media-volume-range>
+            <media-playback-rate-button rates="0.75 1 1.25 1.5 2"></media-playback-rate-button>
+            <media-captions-button id="captions-button" hidden></media-captions-button>
+            <media-fullscreen-button></media-fullscreen-button>
+          </media-control-bar>
+        </div>
+      </media-controller>
+      <p id="subtitle-status" class="status-message" role="status"></p>
+      <p id="source-status" class="source-status" role="status"></p>
+      <p id="exercise-description"></p>
       <section class="video-actions" aria-label="Spara filmen">
-        <p id="source-status" class="source-status" role="status"></p>
         <progress id="download-progress" max="100" aria-label="Nedladdningsförlopp" hidden></progress>
         <div class="player-actions">
-          <button type="button" id="download-button" class="primary-button" disabled><span data-icon="download" aria-hidden="true"></span><span id="download-label">Ladda ned</span></button>
-          <button type="button" id="remove-button" class="secondary-button" hidden><span data-icon="trash" aria-hidden="true"></span><span>Ta bort från telefonen</span></button>
+          <button type="button" id="download-button" class="primary-button" disabled><span data-icon="download"></span><span id="download-label">Ladda ned</span></button>
+          <button type="button" id="remove-button" class="secondary-button" hidden><span data-icon="trash"></span>Ta bort från telefonen</button>
         </div>
         <p id="download-hint" class="helper-text"></p>
       </section>
     </main>
     <nav class="bottom-nav" aria-label="Huvudnavigation">
-      <a href="index.html#exercises" data-view="exercises" aria-current="page"><span data-icon="list" aria-hidden="true"></span><span>Övningar</span></a>
-      <a href="index.html#downloads" data-view="downloads"><span data-icon="download" aria-hidden="true"></span><span>Nedladdat</span></a>
+      <a href="index.html#home" data-view="home"><span data-icon="home"></span>Hem</a>
+      <a href="index.html#exercises" data-view="exercises" aria-current="page"><span data-icon="play"></span>Övningar</a>
+      <a href="index.html#downloads" data-view="downloads"><span data-icon="download"></span>Nedladdat</a>
     </nav>
   </div>
   <script type="module" src="/src/integration/player-page.js"></script>

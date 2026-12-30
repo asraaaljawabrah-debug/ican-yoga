@@ -111,7 +111,12 @@ export function createSupabase({ url, key }, fetchFn = globalThis.fetch) {
     async media(exercise, forDownload = false) {
       const [videoUrl, subtitleUrl, videoBytes] = await Promise.all([
         sign(exercise.video_url),
-        exercise.subtitle_url ? sign(exercise.subtitle_url) : null,
+        exercise.subtitle_url ? sign(exercise.subtitle_url).catch(error => {
+          // Vid strömning ska en saknad textfil inte stoppa filmen.
+          // En nedladdning måste fortfarande innehålla båda filerna.
+          if (forDownload) throw error;
+          return null;
+        }) : null,
         forDownload && exercise.video_bytes == null ? storedBytes(exercise.video_url) : exercise.video_bytes
       ]);
       return { videoUrl, subtitleUrl, videoBytes };

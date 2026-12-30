@@ -2,58 +2,133 @@
 <html lang="sv">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
-  <title>I CAN Yoga – Övningar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <title>I CAN Yoga – Hem</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="/src/integration/integration.css">
 </head>
 <body>
   <div class="app-shell">
-    <header class="app-header">
-      <h1 id="view-title" tabindex="-1">Övningar</h1>
-      <span class="app-name">I CAN Yoga</span>
-    </header>
     <main>
-      <section id="exercises" class="app-view" aria-labelledby="view-title">
-        <p class="demo-note">Testinnehåll. Övningarnas namn och tider är preliminära.</p>
+      <section id="home" class="app-view" aria-labelledby="welcome-title">
+        <header class="home-header">
+          <div class="brand">I CAN Yoga</div>
+          <button type="button" class="icon-button info-button" aria-label="Om I CAN Yoga" aria-haspopup="dialog" id="show-info">
+            <span data-icon="info" aria-hidden="true"></span>
+          </button>
+        </header>
+        <div class="welcome">
+          <div class="welcome-text">
+            <h1 id="welcome-title" tabindex="-1">Hitta ditt<br><em>lugn.</em></h1>
+            <p>Ta en stund för dig själv.</p>
+          </div>
+          <img class="yoga-image" src="/art/lugn.svg" alt="" width="240" height="211">
+        </div>
+        <div class="length-choices" role="group" aria-label="Välj längd">
+          <a class="length-card short" href="#exercises?length=short">
+            <img src="/art/short.svg" alt="" width="90" height="76">
+            <span class="go" data-icon="arrow" aria-hidden="true"></span>
+            <strong>Korta pass</strong>
+            <span class="range"><span data-icon="clock" aria-hidden="true"></span><span id="short-time">Kortare stund</span></span>
+          </a>
+          <a class="length-card long" href="#exercises?length=long">
+            <img src="/art/long.svg" alt="" width="90" height="76">
+            <span class="go" data-icon="arrow" aria-hidden="true"></span>
+            <strong>Längre pass</strong>
+            <span class="range"><span data-icon="clock" aria-hidden="true"></span><span id="long-time">Mer tid</span></span>
+          </a>
+        </div>
+        <section class="category-section" aria-labelledby="category-title">
+          <h2 id="category-title">Välj kategori</h2>
+          <div id="home-categories" class="category-grid"></div>
+          <div class="notice" id="home-notice">
+            <p id="home-status" class="status-message" role="status">Hämtar övningar…</p>
+            <div class="notice-actions" hidden>
+              <button type="button" class="secondary-button retry"><span data-icon="retry"></span>Försök igen</button>
+              <a class="text-link" href="#downloads">Visa nedladdat</a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="exercises" class="app-view" aria-labelledby="view-title" hidden>
+        <header class="page-header">
+          <a href="#home" aria-label="Till startsidan" class="icon-button subtle"><span data-icon="back"></span></a>
+          <h1 id="view-title" tabindex="-1">Övningar</h1>
+        </header>
         <div class="length-filter" role="group" aria-label="Filtrera efter längd">
           <button type="button" data-length="all" aria-pressed="true">Alla</button>
           <button type="button" data-length="short" aria-pressed="false">Korta</button>
           <button type="button" data-length="long" aria-pressed="false">Längre</button>
         </div>
-        <p id="catalog-status" class="status-message" role="status">Läser övningslistan…</p>
-        <section id="test-group" class="exercise-group" aria-labelledby="test-heading" hidden>
-          <h2 id="test-heading">Testa nedladdning</h2>
-          <div id="technical-exercises" class="exercise-list"></div>
-        </section>
-        <section id="short-group" class="exercise-group" aria-labelledby="short-heading">
-          <h2 id="short-heading">Korta övningar</h2>
+        <button id="category-toggle" class="category-toggle" type="button" aria-haspopup="dialog" aria-controls="category-sheet">
+          <span id="filter-symbol" data-icon="filter" aria-hidden="true"></span>
+          <span id="category-label">Alla kategorier</span>
+          <span data-icon="down" aria-hidden="true"></span>
+        </button>
+        <div class="notice" id="catalog-notice">
+          <p id="catalog-status" class="status-message" role="status">Hämtar övningar…</p>
+          <div class="notice-actions" hidden>
+            <button type="button" class="secondary-button retry"><span data-icon="retry"></span>Försök igen</button>
+            <a class="text-link" href="#downloads">Visa nedladdat</a>
+          </div>
+          <button type="button" class="secondary-button" id="clear-filters" hidden>Visa alla övningar</button>
+        </div>
+        <section id="short-group" class="exercise-group" aria-labelledby="short-heading" hidden>
+          <h2 id="short-heading">Korta pass</h2>
           <div id="short-exercises" class="exercise-list"></div>
         </section>
-        <section id="long-group" class="exercise-group" aria-labelledby="long-heading">
+        <section id="long-group" class="exercise-group" aria-labelledby="long-heading" hidden>
           <h2 id="long-heading">Längre pass</h2>
           <div id="long-exercises" class="exercise-list"></div>
         </section>
+        <section id="test-group" class="exercise-group" aria-labelledby="test-heading" hidden>
+          <h2 id="test-heading">Testfilmer</h2>
+          <div id="technical-exercises" class="exercise-list"></div>
+        </section>
       </section>
-      <section id="downloads" class="app-view" aria-labelledby="view-title" hidden>
-        <p class="view-intro">Sparade filmer kan spelas utan internet.</p>
-        <p id="downloads-status" class="status-message" role="status">Läser sparade övningar…</p>
+
+      <section id="downloads" class="app-view" aria-labelledby="download-title" hidden>
+        <header class="page-header">
+          <a href="#home" class="icon-button subtle" aria-label="Till startsidan"><span data-icon="back"></span></a>
+          <h1 id="download-title" tabindex="-1">Nedladdat</h1>
+        </header>
+        <p class="view-intro" id="downloads-intro" hidden>Här kan du spela dina sparade pass utan internet.</p>
+        <p id="downloads-status" class="status-message" role="status">Hämtar sparade pass…</p>
         <div id="download-list" class="exercise-list"></div>
         <div id="downloads-empty" class="empty-state" hidden>
-          <span data-icon="download" class="empty-icon" aria-hidden="true"></span>
-          <h2>Inga nedladdade filmer</h2>
-          <p>Öppna en film och välj Ladda ned.</p>
-          <a class="secondary-button" href="#exercises">Visa övningar</a>
+          <img src="/art/saved.svg" alt="" width="142" height="118">
+          <h2>Inga sparade pass än</h2>
+          <p id="empty-hint">Öppna en övning och välj <strong>Ladda ned</strong> för att kunna spela den utan internet.</p>
+          <a class="primary-button" href="#exercises">Utforska övningarna<span data-icon="arrow"></span></a>
         </div>
       </section>
-      <noscript><p class="status-message">Aktivera JavaScript för att visa övningarna.</p></noscript>
+      <noscript>Aktivera JavaScript för att visa övningarna.</noscript>
     </main>
     <nav class="bottom-nav" aria-label="Huvudnavigation">
-      <a href="#exercises" data-view="exercises" aria-current="page"><span data-icon="list" aria-hidden="true"></span><span>Övningar</span></a>
-      <a href="#downloads" data-view="downloads"><span data-icon="download" aria-hidden="true"></span><span>Nedladdat</span></a>
+      <a href="#home" data-view="home" aria-current="page"><span data-icon="home"></span>Hem</a>
+      <a href="#exercises" data-view="exercises"><span data-icon="play"></span>Övningar</a>
+      <a href="#downloads" data-view="downloads"><span data-icon="download"></span>Nedladdat</a>
     </nav>
   </div>
+  <dialog class="sheet" id="category-sheet" aria-labelledby="choose-heading">
+    <div class="sheet-inner">
+      <div class="sheet-top"><h2 id="choose-heading">Välj kategori</h2><button class="icon-button subtle close-sheet" type="button" aria-label="Stäng"><span data-icon="close"></span></button></div>
+      <div id="category-options" class="options"></div>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="info-sheet" aria-labelledby="info-heading">
+    <div class="sheet-inner">
+      <div class="sheet-top"><h2 id="info-heading">Om I CAN Yoga</h2><button type="button" aria-label="Stäng" class="icon-button subtle close-sheet"><span data-icon="close"></span></button></div>
+      <img class="info-photo" loading="lazy" src="/art/en-stund.jpg" alt="">
+      <h3>En stund för dig</h3>
+      <p>Utforska mjuka yoga- och avslappningsövningar i din egen takt. Välj ett kort eller längre pass, eller tryck på en bild under Välj kategori.</p>
+      <p>Tryck på <strong>Ladda ned</strong> i mobilappen för att spara ett pass. Du hittar det sedan under <strong>Nedladdat</strong>.</p>
+      <a class="primary-button" href="#exercises">Utforska övningarna<span data-icon="arrow"></span></a>
+    </div>
+  </dialog>
   <script type="module" src="/src/integration/catalog-page.js"></script>
 </body>
 </html>

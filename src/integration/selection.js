@@ -10,22 +10,25 @@ export function playerHref(exercise, downloaded = false, returnHash = '') {
 }
 
 export function listRoute(hash = '') {
-  const [page, query = ''] = hash.replace(/^#/, '').split('?');
-  const view = page === 'downloads' ? 'downloads' : 'exercises';
-  const requested = new URLSearchParams(query).get('length');
-  const length = ['short', 'long'].includes(requested) ? requested : 'all';
-  return { view, length };
+  const [page, search = ''] = hash.replace(/^#/, '').split('?');
+  const view = page === 'downloads' || page === 'exercises' ? page : 'home';
+  const params = new URLSearchParams(view === 'exercises' ? search : '');
+  const length = ['short', 'long'].includes(params.get('length')) ? params.get('length') : 'all';
+  return { view, length, category: params.get('category') || '' };
 }
 
-export function listHash(view, length = 'all') {
-  if (view === 'downloads') return '#downloads';
-  return ['short', 'long'].includes(length) ? `#exercises?length=${length}` : '#exercises';
+export function listHash(view, length = 'all', category = '') {
+  if (view === 'home' || view === 'downloads') return '#' + view;
+  const query = new URLSearchParams();
+  if (length === 'short' || length === 'long') query.set('length', length);
+  if (category) query.set('category', category);
+  return '#exercises' + (query.toString() ? '?' + query : '');
 }
 
 export function returnToList(params) {
   if (params.get('source') === 'download') return 'index.html#downloads';
   const route = listRoute(params.get('from') || '#exercises');
-  return `index.html${listHash(route.view, route.length)}`;
+  return 'index.html' + listHash('exercises', route.length, route.category);
 }
 
 export function resolveSelection(params, catalog, downloads) {

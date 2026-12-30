@@ -1,0 +1,49 @@
+<svg viewBox="0 0 240 211" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe091"/><stop offset=".58" stop-color="#ffab71"/><stop offset="1" stop-color="#f97265"/></linearGradient>
+    <linearGradient id="tee" x2=".8" y2="1"><stop stop-color="#bff8c0"/><stop offset="1" stop-color="#55d5a5"/></linearGradient>
+    <linearGradient id="pants" x2=".25" y2="1"><stop stop-color="#c5a6ff"/><stop offset="1" stop-color="#8872ed"/></linearGradient>
+    <path id="shine" d="M0-10C1-3 3-1 8 0 3 1 1 3 0 10-1 3-3 1-8 0-3-1-1-3 0-10Z"/>
+  </defs>
+  <circle cx="121" cy="99" r="79" fill="url(#sun)"/>
+  <g fill="#ffdb85"><use href="#shine" x="30" y="58"/><use href="#shine" x="217" y="105"/><circle cx="192" cy="25" r="2"/><circle cx="41" cy="81" r="1.8"/></g>
+  <g fill="#f3e8ff"><use href="#shine" transform="translate(203 44) scale(.8)"/><use href="#shine" transform="translate(57 24) scale(.65)"/><circle cx="16" cy="117" r="1.8"/></g>
+  <!-- Leaves behind the seated figure -->
+  <path fill="#318c74" d="M64 159C23 144 19 96 24 93 47 101 62 124 64 159ZM177 157C170 114 193 82 210 77 219 106 199 141 177 157Z"/>
+  <path fill="#75d9a1" d="M56 172C31 171 8 153 6 134 34 134 50 152 56 172ZM180 173C187 140 218 124 236 126 237 147 207 171 180 173Z"/>
+  <path fill="#a5efb9" d="M67 143C52 118 52 98 62 85 77 103 77 121 67 143ZM170 140C158 117 163 99 174 90 188 110 175 131 170 140Z"/>
+  <g stroke="#0f493d" stroke-width="1.9" stroke-linecap="round">
+    <path d="M35 111Q51 133 59 164M50 162Q33 147 21 145M201 96Q184 129 182 151M220 137Q196 148 186 166"/>
+  </g>
+  <!-- Hair, neckline and face -->
+  <path fill="#211935" d="M94 61C87 48 90 31 104 26 113 22 124 23 132 25 147 29 155 43 152 60 150 70 148 80 155 91 146 99 93 100 85 91 93 83 92 70 94 61Z"/>
+  <path fill="#211935" d="M105 30C93 10 110 1 124 3 141 4 151 20 135 33Z"/>
+  <path stroke="#4d3e61" stroke-width="3" stroke-linecap="round" d="M108 18C110 11 117 9 123 10M136 17Q139 20 137 23"/>
+  <path stroke="#ea827d" stroke-width="4" stroke-linecap="round" d="M108 27Q122 23 134 28"/>
+  <path fill="#e69a72" d="M111 67H132L134 83 150 89 144 118 99 114 92 90 108 82Z"/>
+  <path fill="#bc654e" d="M110 72L132 69 133 79C128 85 116 83 110 78Z"/>
+  <g fill="#f7b78a"><circle cx="99" cy="61" r="5.6"/><circle cx="144" cy="61" r="5.6"/>
+    <path d="M99 52C101 38 114 33 115 34 119 42 129 50 144 51L143 59C142 72 133 79 121 79 109 79 100 71 99 58Z"/>
+  </g>
+  <path fill="#211935" d="M96 54Q107 54 116 40C123 50 134 52 145 52L144 40 112 31 98 40Z"/>
+  <path stroke="#4d3e61" stroke-linecap="round" stroke-width="2.8" d="M98 44Q101 35 113 33M128 34Q140 37 143 44"/>
+  <g stroke="#382333" stroke-width="1.9" stroke-linecap="round"><path d="M106 58Q110 62.5 115 58M127 58Q131 62.5 136 58M117.8 70.5Q121.5 73 125 70"/></g>
+  <path d="M121 60 119 65H122" stroke="#cf775f" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#f18f79"><ellipse cx="108" cy="65" rx="4" ry="2.4"/><ellipse cx="135" cy="65" rx="4" ry="2.4"/></g>
+  <g fill="#ffe080"><circle cx="97" cy="66" r="2.6"/><circle cx="145" cy="66" r="2.6"/></g>
+  <!-- Arms rest on the knees -->
+  <path d="M89 105Q81 143 47 150M153 105Q163 144 196 150" stroke="#efa77c" stroke-width="14" stroke-linecap="round"/>
+  <path d="M45 155C35 156 26 150 23 144 21 140 24 139 28 142L35 145 32 139C31 136 35 135 37 137L44 144 56 145 55 154ZM196 155C206 156 215 150 218 144 220 140 217 139 213 142L206 145 209 139C210 136 206 135 204 137L197 144 185 145 186 154Z" fill="#f8b98c"/>
+  <path fill="url(#tee)" d="M105 82Q121 104 137 82C155 85 161 98 167 115L148 124 143 113 147 150Q121 160 94 150L98 113 94 124 74 115C81 95 86 87 105 82Z"/>
+  <path fill="#42ae8c" d="M95 143 98 110C101 130 102 143 141 138L146 147 112 157Z"/>
+  <path d="M101 104Q97 111 97 117M141 105Q144 112 145 117" stroke="#28836d" stroke-width="1.7" stroke-linecap="round"/>
+  <!-- Folded legs -->
+  <path fill="#7162cd" d="M93 145Q120 141 147 145L162 173 116 191 80 173Z"/>
+  <path d="M149 184Q161 184 173 191C180 195 177 201 170 201H139Z" fill="#f8b589"/>
+  <path d="M88 184Q79 184 66 191C58 195 62 201 68 201H100Z" fill="#eca57d"/>
+  <path fill="url(#pants)" d="M47 151C65 146 85 156 103 163L160 184 155 201C90 200 44 191 35 174 30 164 35 154 47 151Z"/>
+  <path fill="#5344a7" d="M114 167 153 182 146 200Q116 200 90 195L79 187Z"/>
+  <path fill="url(#pants)" d="M193 151C178 146 158 155 143 162 122 173 104 181 82 184L87 202C140 202 193 190 205 173 213 161 204 153 193 151Z"/>
+  <path stroke="#514499" stroke-linecap="round" stroke-width="2.3" d="M79 164Q91 170 100 172M169 166Q147 176 129 180M86 184 91 201"/>
+  <path d="M32 149Q38 153 48 151M192 151Q203 154 210 149" stroke="#ffbf93" stroke-width="6.8" stroke-linecap="round"/>
+</svg>

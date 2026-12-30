@@ -1,5 +1,12 @@
 {
   "appId": "se.studentgrupp8.icanyoga.b2lab",
-  "appName": "I CAN Yoga B2",
-  "webDir": "dist"
+  "appName": "I CAN Yoga",
+  "webDir": "dist",
+  "backgroundColor": "#000000",
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
 }
